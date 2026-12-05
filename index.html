@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pragathi Purchasing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a hiring manager checks evidence fast, so every claim sits next to its proof
+   IDEA a goods-received docket: lines checked against the order, discrepancies stamped in red
+   PICTURE the real receiving checks Pragathi raised, set as a docket with stamps; all documents shown are hypothetical mocks built in HTML
+   COLOUR white ground, black ink, signal red for what was caught, one grey; night #0e0e0e
+   TYPE Archivo wide 800 for titles and numerals, Archivo for text
+   LAYOUT title strip with contact, then the docket full width, figures in a hanging row; phone stacks title, docket, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--red:light-dark(#d4001f,#ff4a5f);--grey:light-dark(#6b6b6b,#a3a3a3);--rule:light-dark(#d9d9d9,#2e2e2e);--zone:light-dark(#f4f4f4,#181818);--paper:light-dark(#ffffff,#141414)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-stretch:112%;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--red)}
+.head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;align-items:end;padding-bottom:22px;border-bottom:3px solid var(--ink)}
+.role{font-size:19px;font-weight:600;margin:14px 0 0;max-width:none}
+.contact{display:grid;gap:6px;font-size:15.5px;justify-items:start}
+.contact b{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid var(--ink);padding:4px 10px;font-size:14px;font-weight:600;white-space:nowrap}
+.chip.r{border-color:var(--red);color:var(--red)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:13px 12px;font-size:15px;font-weight:600;text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-bottom-color:var(--red);outline:none}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:28px 44px;margin-top:30px;align-items:start}
+.lead p{font-size:17px}
+.docket{background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--zone)}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:12px 16px;border-bottom:2px solid var(--ink);font-weight:700}
+.dhead span{font-weight:500;color:var(--grey);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--grey);padding:8px 12px;border-bottom:1px solid var(--rule)}
+td{padding:12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:800;font-size:13px;padding:2px 8px;transform:rotate(-2deg);white-space:nowrap}
+.stamp.ok{border-color:var(--grey);color:var(--grey)}
+.dfoot{padding:10px 16px;border-top:2px solid var(--ink);font-size:14px;color:var(--grey)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5em,1fr));gap:0;margin-top:34px;border-top:3px solid var(--ink)}
+.fig1{padding:14px 14px 4px 0;white-space:normal;border-right:1px solid var(--rule)}
+.fig1:last-child{border-right:0}
+.fig1 b{display:block;font-size:clamp(28px,2.9vw,38px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1}
+.fig1 span{display:block;font-size:14px;color:var(--grey);margin-top:6px;line-height:1.35}
+.alt{background:var(--zone)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px 44px;align-items:end;margin-bottom:26px;padding-bottom:16px;border-bottom:3px solid var(--ink)}
+.sec-head p{margin:0;color:var(--grey)}
+.lvl{font-weight:700;white-space:nowrap}
+.lvl.s{color:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 40px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+figure{margin:0;background:var(--paper);border:1px solid var(--rule)}
+figure img{width:100%}
+figcaption{padding:10px 12px;font-size:14px;color:var(--grey);border-top:1px solid var(--rule)}
+figcaption b{color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);font-weight:800;font-stretch:112%;font-size:22px;line-height:1.1;color:var(--red)}
+.route{display:flex;gap:0;margin:8px 0 30px;overflow-x:auto;padding-bottom:6px}
+.stn{flex:1 1 0;min-width:128px;position:relative;padding:34px 10px 0 0;font-size:14.5px;line-height:1.35}
+.stn::before{content:"";position:absolute;top:13px;left:0;right:0;height:4px;background:var(--ink)}
+.stn::after{content:"";position:absolute;top:5px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.stn b{display:block;font-size:15px;margin-bottom:3px}
+.stn.me::after{background:var(--red);border-color:var(--red);width:24px;height:24px;top:3px}
+.stn.me b{color:var(--red)}
+.stn:last-child::before{right:auto;width:20px}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.checks span{background:var(--paper);border:1px solid var(--rule);padding:6px 10px;font-size:14.5px}
+.note{font-size:14px;color:var(--grey);border-left:3px solid var(--red);padding:4px 0 4px 12px;margin-top:18px;max-width:72ch}
+.scroll{overflow-x:auto}
+/* hypothetical example documents */
+.mock{font-size:13.5px;background:var(--paper)}
+.mbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:8px 12px;background:var(--zone);border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--grey)}
+.tag{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+.mhead{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:3px 10px;padding:10px 12px;border-bottom:1px solid var(--rule);margin:0;font-size:13.5px}
+.mhead dt{color:var(--grey)}
+.mhead dd{margin:0;font-weight:600}
+.mbody{padding:12px}
+.mbody p{margin:0 0 8px;font-size:14px}
+.mbody p:last-child{margin:0}
+.sheet{overflow-x:auto}
+.sheet table{font-size:13px;min-width:440px}
+.sheet th,.sheet td{padding:6px 8px;border:1px solid var(--rule);vertical-align:top}
+.sheet tr:last-child td{border-bottom:1px solid var(--rule)}
+.sheet th{background:var(--zone);font-size:12px}
+.sheet .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet tr.hot td{background:light-dark(#fff1f3,#2a1217)}
+.bad{color:var(--red);font-weight:700}
+.ok2{color:var(--grey);font-weight:600}
+.mfoot{padding:8px 12px;font-size:12.5px;color:var(--grey);border-top:1px solid var(--rule)}
+.cl{list-style:none;margin:0;padding:4px 12px}
+.cl li{display:grid;grid-template-columns:1.5em minmax(0,1fr);gap:6px;padding:6px 0;border-bottom:1px dashed var(--rule);font-size:13.5px}
+.cl li:last-child{border-bottom:0}
+.cl li::before{content:"✓";font-weight:800}
+.cl li.x::before{content:"!";color:var(--red)}
+.sig{font-style:italic;font-weight:700;font-size:17px;letter-spacing:.02em}
+.stack-g{display:grid;gap:22px}
+footer{background:var(--ink);color:var(--bg)}
+footer a{text-decoration-color:var(--red)}
+footer .two{align-items:end}
+footer p{max-width:none}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpis div{padding:12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.kpis div:nth-child(3n){border-right:0}
+.kpis b{display:block;font-size:26px;font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.1}
+.kpis b.r{color:var(--red)}
+.kpis span{display:block;font-size:12.5px;color:var(--grey);margin-top:3px;line-height:1.3}
+.badge{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--ink);padding:8px 14px;font-weight:700;text-decoration:none;margin-top:6px}
+.badge:hover,.badge:focus-visible{border-color:var(--red);color:var(--red)}
+@media(max-width:820px){.head,.lead,.sec-head,.two{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(3n){border-right:1px solid var(--rule)}.kpis div:nth-child(2n){border-right:0}.fig1{border-right:0}table{font-size:13.5px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0;padding-inline-start:7.4em;display:flow-root;text-align:left}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.4em;font-size:12.5px;color:var(--grey);font-weight:600}.stack .num{text-align:left}.route{flex-direction:column;padding-left:4px;padding-top:4px}.stn{padding:0 0 18px 38px;min-width:0}.stn::before{top:0;bottom:0;left:9px;right:auto;width:4px;height:auto}.stn::after{top:0}.stn.me::after{top:-2px;left:-2px}.stn:last-child::before{display:none}.sheet table{min-width:0!important;font-size:12px}.sheet th,.sheet td{padding:5px 4px}.mbar{font-size:11.5px}}
+@media(prefers-reduced-motion:no-preference){.stamp{animation:thump .5s ease-out .4s both}@keyframes thump{from{opacity:0;transform:scale(1.6) rotate(-8deg)}to{opacity:1;transform:rotate(-2deg)}}}
+</style>
+</head>
+<body>
+
+<header class="band top" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Pragathi Dadigamuwa</h1>
+        <p class="role">Purchasing, inventory and supply chain coordinator with apparel manufacturing experience. Work samples for purchasing, inventory and supply chain roles in Auckland.</p>
+      </div>
+      <div class="contact">
+        <span><b>Email</b> pragathidadigamuwa15@gmail.com</span>
+        <span><b>Phone</b> +64 22 544 6236</span>
+        <span><b>LinkedIn</b> <a href="https://www.linkedin.com/in/pragathi-dadigamuwa">linkedin.com/in/pragathi-dadigamuwa</a></span>
+        <div class="chips"><span class="chip r">Full NZ work rights to Oct 2029</span><span class="chip">Available now</span><span class="chip">SAP S/4HANA trained</span><span class="chip">Auckland</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#match">Skills match</a><a href="#rollout">Project plan</a><a href="#receiving">Delivery checks</a><a href="#orders">Purchase orders</a><a href="#stock">Stock control</a><a href="#suppliers">Supplier coordination</a><a href="#forecast">Forecast model</a><a href="#sap">SAP training</a><a href="#study">Procurement study</a><a href="#contact">Contact</a>
+</div></nav>
+
+<section class="band" style="padding-top:26px">
+  <div class="wrap">
+    <div class="lead">
+      <div>
+        <h2>Nothing gets paid until the delivery matches the order</h2>
+        <p style="margin-top:14px">These are real receiving checks from my work at Big Barrel in 2026. I compared each invoice line with what actually arrived, raised every gap with our Napier warehouse, and only cleared matched lines for posting.</p>
+        <p>I worked the same way at Brandix: every system-generated purchase order on my styles needed my approval, so production could not go ahead until I had checked it.</p>
+        <p class="note">The document examples further down are hypothetical recreations with invented numbers and generic supplier names. They show the checks I actually did; the real documents stay private.</p>
+      </div>
+      <div class="docket" role="figure" aria-label="Goods received checks">
+        <div class="dhead">Goods received checks <span>Big Barrel Taradale · 2026</span></div>
+        <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Document</th><th>Line and item</th><th class="num">Invoiced</th><th class="num">Received</th><th>Outcome</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Document">0-596693<br><span style="color:var(--grey)">1 Jul 2026</span></td><td data-l="Line and item">23 · Jim Beam &amp; Cola 18-pack</td><td data-l="Invoiced" class="num">3</td><td data-l="Received" class="num">2</td><td data-l="Outcome"><span class="stamp">Short, raised</span><br><span style="font-size:14px;color:var(--grey)">Other lines cleared to post</span></td></tr>
+            <tr><td data-l="Document">24353<br><span style="color:var(--grey)">8 May 2026</span></td><td data-l="Line and item">25 · Jim Beam 7% 2×12 cans</td><td data-l="Invoiced" class="num">Ordered</td><td data-l="Received" class="num">0</td><td data-l="Outcome"><span class="stamp">Wrong item, raised</span><br><span style="font-size:14px;color:var(--grey)">3 packs of 7% Zero sent instead</span></td></tr>
+            <tr><td data-l="Document">SS-00050207<br><span style="color:var(--grey)">20 Oct 2026</span></td><td data-l="Line and item">Lines 1–4 · Clean Collective RTDs, against PO 20-81679</td><td data-l="Invoiced" class="num">25</td><td data-l="Received" class="num">–</td><td data-l="Outcome"><span class="stamp ok">Matched to PO ref</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="dfoot">Source: my own emails to the Napier warehouse and a supplier shipping note. Hypothetical versions of these documents are shown below.</div>
+      </div>
+    </div>
+
+    <div class="figs">
+      <div class="fig1"><b>300,000+</b><span>units in bulk orders across my Brandix styles</span></div>
+      <div class="fig1"><b>50+</b><span>purchase orders approved a week at Brandix</span></div>
+      <div class="fig1"><b>10+</b><span>local and international suppliers managed (India, China)</span></div>
+      <div class="fig1"><b>2–3</b><span>competing quotations compared per label</span></div>
+      <div class="fig1"><b>200+</b><span>product lines stocktaken and reconciled</span></div>
+      <div class="fig1"><b>1,000+</b><span>online orders tracked to dispatch</span></div>
+      <div class="fig1"><b>5+</b><span>beverage suppliers coordinated</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="match">
+  <div class="wrap">
+    <div class="sec-head"><h2>What I bring to your team</h2><p>The core skills purchasing, inventory and supply chain roles ask for, the evidence on this page, and an honest rating of where I stand.</p></div>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th style="width:27%">Skill</th><th>My evidence</th><th style="width:11%">Level</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Skill"><b>Purchase orders</b> and procurement</td><td data-l="Evidence">Approved 50+ system-generated POs a week at Brandix for labels, logos, hardware and packaging; production could not proceed without my sign-off. Raised purchase requests, and practised requisition-to-goods-receipt steps in SAP S/4HANA. <a href="#orders">See PO check</a></td><td data-l="Level" class="lvl s">Strong</td></tr>
+        <tr><td data-l="Skill"><b>Supplier management</b> and negotiation</td><td data-l="Evidence">Managed 10+ suppliers in Sri Lanka, China and India from customer-approved lists. Compared 2–3 quotes in Excel, negotiated price, MOQs, lead times and delivery schedules, set up a new supplier and reported supplier performance. <a href="#orders">See quote comparison</a></td><td data-l="Level" class="lvl s">Strong</td></tr>
+        <tr><td data-l="Skill"><b>Delivery tracking</b> and expediting</td><td data-l="Evidence">Kept an open-order tracker. When an order slipped I escalated early, pushed or switched suppliers, split or re-routed shipments, and agreed revised dates with the customer. <a href="#orders">See tracker</a></td><td data-l="Level" class="lvl s">Strong</td></tr>
+        <tr><td data-l="Skill"><b>Receiving and invoice checks</b></td><td data-l="Evidence">Matched POs, delivery notes and invoices at Big Barrel, raised short and wrong-item deliveries, and claimed credits for damaged stock. Handled supplier returns and credit notes at Brandix. <a href="#receiving">See delivery checks</a></td><td data-l="Level" class="lvl s">Strong</td></tr>
+        <tr><td data-l="Skill"><b>Inventory control</b> and stocktakes</td><td data-l="Evidence">Stocktakes across 200+ product lines, reconciled to the system. Redesigned the stock process, which brought discrepancies down over successive stocktakes. <a href="#stock">See stock control</a></td><td data-l="Level" class="lvl s">Strong</td></tr>
+        <tr><td data-l="Skill"><b>Replenishment</b> and forecasting</td><td data-l="Evidence">Set min/max levels and reorder quantities from weekly sales, placed weekly stock orders, and built an Excel forecast and open-to-buy model. <a href="#forecast">See model</a></td><td data-l="Level" class="lvl">Solid</td></tr>
+        <tr><td data-l="Skill"><b>Project and implementation planning</b></td><td data-l="Evidence">Built and ran critical path and time-and-action (T&amp;A) calendars for 30+ apparel styles, each with bulk orders of 10,000+ units, split by size ratio and delivery drop. <a href="#rollout">See project plan</a></td><td data-l="Level" class="lvl s">Strong</td></tr>
+        <tr><td data-l="Skill"><b>Stakeholder communication</b></td><td data-l="Evidence">Kept sales, planning, production and quality teams updated on revised ETAs and recovery dates; worked with 5+ supplier representatives on deliveries and launches. <a href="#suppliers">See supplier coordination</a></td><td data-l="Level" class="lvl s">Strong</td></tr>
+        <tr><td data-l="Skill"><b>Systems and Excel</b></td><td data-l="Evidence">SAP S/4HANA Sourcing &amp; Procurement training, PLM (BOMs, costing approvals), POSperfect and nopCommerce, advanced Excel (XLOOKUP, SUMIFS, pivot tables, what-if scenarios). <a href="#sap">See SAP</a></td><td data-l="Level" class="lvl s">Strong</td></tr>
+        <tr><td data-l="Skill"><b>Continuous improvement</b></td><td data-l="Evidence">Lean and 5S training at Brandix; stock process changes at Big Barrel that cut stocktake discrepancies. <a href="#stock">See stock control</a></td><td data-l="Level" class="lvl">Solid</td></tr>
+        <tr><td data-l="Skill"><b>Contracts</b> and frame agreements</td><td data-l="Evidence">Covered supplier selection and contracting in an Airbus SE procurement report. No workplace frame agreements yet, and it is what I want to learn next. <a href="#study">See study</a></td><td data-l="Level" class="lvl">Building</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rollout">
+  <div class="wrap">
+    <div class="sec-head"><h2>Supply project plan: from signed order to ongoing replenishment</h2><p>A hypothetical example built the way I ran critical path and time-and-action (T&amp;A) calendars for 30+ styles at Brandix. The client, products, quantities and dates are invented.</p></div>
+    <h3>From signed deal to ongoing supply</h3>
+    <div class="route" role="list">
+      <div class="stn" role="listitem"><b>Costing</b>Product and material costs checked against target price</div>
+      <div class="stn me" role="listitem"><b>Plan built</b>Critical path set the week the order is confirmed</div>
+      <div class="stn" role="listitem"><b>Orders placed</b>Products and components ordered to the plan</div>
+      <div class="stn" role="listitem"><b>Production tracked</b>Weekly checks, risks raised two weeks out</div>
+      <div class="stn" role="listitem"><b>Delivered by drop</b>Packed by size and site, on the agreed dates</div>
+      <div class="stn" role="listitem"><b>Replenishment</b>Buffer stock, min/max and reorder points set up</div>
+    </div>
+    <figure><div class="mock">
+      <div class="mbar"><span>Critical path · Client order · 2,520 polos · 2 delivery drops · week 7</span><span class="tag">Hypothetical example</span></div>
+      <div class="sheet"><table style="min-width:640px">
+        <thead><tr><th>Milestone</th><th>Owner</th><th>Planned</th><th>Actual / forecast</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Costing approved</td><td>Supply</td><td>13 Jan</td><td>13 Jan</td><td class="ok2">Done</td></tr>
+          <tr><td>Size breakdown back from client</td><td>Sales</td><td>27 Jan</td><td>30 Jan</td><td class="ok2">3 days late, absorbed in buffer</td></tr>
+          <tr><td>Garment and trim POs placed</td><td>Supply</td><td>3 Feb</td><td>3 Feb</td><td class="ok2">Done</td></tr>
+          <tr><td>Logo artwork signed off</td><td>Client / sales</td><td>10 Feb</td><td>10 Feb</td><td class="ok2">Done</td></tr>
+          <tr class="hot"><td>Emblems delivered to factory</td><td>Supply</td><td>24 Feb</td><td>3 Mar (forecast)</td><td class="bad">At risk: part shipment requested</td></tr>
+          <tr><td>Production start</td><td>Factory</td><td>2 Mar</td><td>2 Mar</td><td>On track if part shipment lands</td></tr>
+          <tr><td>Drop 1, Auckland sites</td><td>Operations</td><td>14 Apr</td><td>14 Apr</td><td>On track</td></tr>
+          <tr><td>Drop 2, regional sites</td><td>Operations</td><td>28 Apr</td><td>28 Apr</td><td>On track</td></tr>
+          <tr><td>Replenishment stock and min/max set up</td><td>Supply</td><td>12 May</td><td>–</td><td>Planned</td></tr>
+        </tbody>
+      </table></div>
+      <div class="mfoot">Reviewed weekly with sales, supply chain and operations · the emblem risk was flagged with two weeks to recover</div>
+    </div><figcaption><b>Critical path.</b> Every milestone has an owner and a date, so a slip shows up while there is still time to fix it.</figcaption></figure>
+    <div class="two" style="margin-top:22px">
+      <figure><div class="mock">
+        <div class="mbar"><span>Order build · Polo shirt · split by size and delivery drop + 5% buffer</span><span class="tag">Hypothetical example</span></div>
+        <div class="sheet"><table>
+          <thead><tr><th>Size</th><th class="n">Staff</th><th class="n">Drop 1 Akl</th><th class="n">Drop 2 Reg</th><th class="n">Buffer</th><th class="n">Order</th></tr></thead>
+          <tbody>
+            <tr><td>XS</td><td class="n">60</td><td class="n">72</td><td class="n">48</td><td class="n">6</td><td class="n">126</td></tr>
+            <tr><td>S</td><td class="n">180</td><td class="n">216</td><td class="n">144</td><td class="n">18</td><td class="n">378</td></tr>
+            <tr><td>M</td><td class="n">340</td><td class="n">408</td><td class="n">272</td><td class="n">34</td><td class="n">714</td></tr>
+            <tr><td>L</td><td class="n">320</td><td class="n">384</td><td class="n">256</td><td class="n">32</td><td class="n">672</td></tr>
+            <tr><td>XL</td><td class="n">200</td><td class="n">240</td><td class="n">160</td><td class="n">20</td><td class="n">420</td></tr>
+            <tr><td>2XL</td><td class="n">70</td><td class="n">84</td><td class="n">56</td><td class="n">7</td><td class="n">147</td></tr>
+            <tr><td>3XL</td><td class="n">30</td><td class="n">36</td><td class="n">24</td><td class="n">3</td><td class="n">63</td></tr>
+            <tr class="hot"><td><b>Total</b></td><td class="n"><b>1,200</b></td><td class="n"><b>1,440</b></td><td class="n"><b>960</b></td><td class="n"><b>120</b></td><td class="n"><b>2,520</b></td></tr>
+          </tbody>
+        </table></div>
+        <div class="mfoot">Split by size ratio and delivery drop, as I did for bulk orders at Brandix · the 120-piece buffer becomes starter replenishment stock</div>
+      </div><figcaption><b>Order and distribution plan.</b> Demand drives the order, and every unit has a destination before it is made.</figcaption></figure>
+      <div class="stack-g">
+        <figure><div class="mock">
+          <div class="mbar"><span>Email</span><span class="tag">Hypothetical example</span></div>
+          <dl class="mhead"><dt>To</dt><dd>Sales lead; Operations</dd><dt>Subject</dt><dd>Client order: emblem delivery at risk, recovery in place</dd></dl>
+          <div class="mbody">
+            <p>Hi team, a heads-up two weeks out. The emblem supplier has moved bulk delivery from 24 Feb to 3 Mar, and production is booked to start on 2 Mar.</p>
+            <p><b>What I've done:</b> asked for a part shipment of 1,500 emblems by 26 Feb, enough for the 1,440 Drop 1 polos, and got a backup supplier quote in case the date moves again.</p>
+            <p>Client delivery dates don't change for now. I'll update you on Thursday. Thanks, Pragathi</p>
+          </div>
+        </div><figcaption><b>No surprises.</b> The risk, the fix and the next update, sent before anyone has to ask.</figcaption></figure>
+        <div>
+          <h3>Handing over to ongoing supply</h3>
+          <ol class="steps">
+            <li><span>Move the buffer stock to the warehouse with min/max levels by size.</span></li>
+            <li><span>Set reorder points from the first 8 weeks of actual usage.</span></li>
+            <li><span>Agree replenishment lead times and MOQs with each supplier.</span></li>
+            <li><span>Review monthly and flag slow or fast lines before they cause overstock or shortages.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <p class="note">This is a hypothetical recreation. The critical path, T&amp;A and order-split methods are the ones I used for bulk apparel orders at Brandix; the real documents stay confidential.</p>
+  </div>
+</section>
+
+<section class="band alt" id="receiving">
+  <div class="wrap">
+    <div class="sec-head"><h2>Delivery checks: catching supplier errors before they are paid</h2><p>Big Barrel Taradale, Mar–Nov 2026. Invoices and deliveries were verified and signed off before going to admin for posting.</p></div>
+    <div class="two">
+      <div style="display:grid;gap:22px">
+        <figure><div class="mock">
+          <div class="mbar"><span>Email</span><span class="tag">Hypothetical example</span></div>
+          <dl class="mhead"><dt>To</dt><dd>Warehouse dispatch</dd><dt>Subject</dt><dd>INV-40217, line 5 short</dd></dl>
+          <div class="mbody">
+            <p>Hi team, I've checked INV-40217 against today's delivery.</p>
+            <p><b>Line 5, bourbon &amp; cola RTD 18-pack:</b> invoiced 3, received 2. Please credit the line or send the missing case.</p>
+            <p>All other lines match and are cleared to post. Thanks, Pragathi</p>
+          </div>
+        </div><figcaption><b>Short delivery.</b> One line raised with the exact gap, and the rest cleared so posting isn't held up.</figcaption></figure>
+        <figure><div class="mock">
+          <div class="mbar"><span>Email</span><span class="tag">Hypothetical example</span></div>
+          <dl class="mhead"><dt>To</dt><dd>Supplier customer service</dd><dt>Subject</dt><dd>INV-40388, line 9 wrong variant</dd></dl>
+          <div class="mbody">
+            <p><b>Line 9, bourbon &amp; cola 7% 12-pack:</b> not received. Three packs of the zero-alcohol version arrived instead, which is a different SKU.</p>
+            <p>Please collect them and send the 7% product, or credit the line. Thanks, Pragathi</p>
+          </div>
+        </div><figcaption><b>Wrong item.</b> Same product family, different variant. It's easy to miss unless every line is checked against the exact description.</figcaption></figure>
+        <ol class="steps">
+          <li><span>Match the delivery docket or shipping note to the purchase order reference.</span></li>
+          <li><span>Count each line against the invoice: quantity, pack size and exact variant.</span></li>
+          <li><span>Email the warehouse or supplier with the line number and the gap.</span></li>
+          <li><span>Clear matched lines for posting so payment is not delayed.</span></li>
+        </ol>
+      </div>
+      <div>
+        <figure><div class="mock">
+          <div class="mbar"><span>Delivery check sheet · PO 1187 · DN-5523 · INV-40217</span><span class="tag">Hypothetical example</span></div>
+          <div class="sheet"><table>
+            <thead><tr><th>Line</th><th>Item</th><th class="n">PO</th><th class="n">Delivered</th><th class="n">Invoiced</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td class="n">1</td><td>Vodka soda RTD 10-pack</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="ok2">Match</td></tr>
+              <tr><td class="n">2</td><td>Gin &amp; tonic RTD 10-pack</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="ok2">Match</td></tr>
+              <tr><td class="n">3</td><td>Blended whisky 700 ml</td><td class="n">6</td><td class="n">6</td><td class="n">6</td><td class="ok2">Match</td></tr>
+              <tr><td class="n">4</td><td>Brandy 1 L</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="ok2">Match</td></tr>
+              <tr class="hot"><td class="n">5</td><td>Bourbon &amp; cola RTD 18-pack</td><td class="n">3</td><td class="n">2</td><td class="n">3</td><td class="bad">Short 1, raised</td></tr>
+              <tr><td class="n">6</td><td>Lager 24-pack</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="ok2">Match</td></tr>
+            </tbody>
+          </table></div>
+          <div class="mfoot">5 of 6 lines cleared for posting · line 5 held until the credit arrives · checked and signed: PD</div>
+        </div><figcaption><b>Three-way match.</b> PO, delivery note and invoice side by side, so a gap in any one of them shows up before anything is paid.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="orders">
+  <div class="wrap">
+    <div class="sec-head"><h2>Purchase orders: production waited for my approval</h2><p>Brandix Apparel Solutions, Nov 2023–Apr 2025. 30+ styles for Calvin Klein (PVH), Basic Resources and Harper Wilde, each with bulk orders of 10,000+ units.</p></div>
+    <h3>Where I sat in the order flow</h3>
+    <div class="route" role="list">
+      <div class="stn" role="listitem"><b>BOM in PLM</b>Style codes, specifications and trims set up</div>
+      <div class="stn" role="listitem"><b>PO generated</b>The system creates trim POs from the BOM</div>
+      <div class="stn me" role="listitem"><b>My approval</b>Every PO checked against the BOM; production waits for my sign-off</div>
+      <div class="stn" role="listitem"><b>Released</b>Only approved POs go to the supplier</div>
+      <div class="stn" role="listitem"><b>Delivery tracked</b>Open-order tracker, late orders chased, returns and credits handled</div>
+      <div class="stn" role="listitem"><b>Shipped</b>Final checks and shipping documents to customer deadlines</div>
+    </div>
+    <div class="two">
+      <div>
+        <h3>What I checked before approving</h3>
+        <div class="checks"><span>Item against BOM</span><span>Order quantity</span><span>Fibre content</span><span>Care instructions</span><span>Artwork dimensions</span><span>Label requirements</span><span>Delivery date vs production plan</span></div>
+        <p style="margin-top:16px">I managed 10+ suppliers from customer-approved lists, kept their price lists and costing sheets current, set up a new trim and packaging supplier, and reported on-time delivery and short shipments. Suppliers covered labels, embroidered and heat-transfer logos, pad prints, hooks, rings and sliders, boxes, tags and other packaging. A wrong care label or a short tag delivery stops 10,000 units at the end of the line, so I treated every PO line as a production risk.</p>
+      </div>
+      <div>
+        <h3>How I compared supplier quotations</h3>
+        <ol class="steps">
+          <li><span>Collected quotations from 2–3 label suppliers for the same specification.</span></li>
+          <li><span>Laid them side by side in Excel against the target cost.</span></li>
+          <li><span>Flagged prices above target and went back to the supplier.</span></li>
+          <li><span>Negotiated revised pricing, MOQs, lead times and delivery dates, then tracked the costing approval in PLM.</span></li>
+        </ol>
+      </div>
+    </div>
+    <h3 style="margin-top:38px;margin-bottom:14px">What the work looked like</h3>
+    <div class="two">
+      <figure><div class="mock">
+        <div class="mbar"><span>Trim PO check · Style ST-2041 bralette · 12,000 pcs</span><span class="tag">Hypothetical example</span></div>
+        <div class="sheet"><table>
+          <thead><tr><th>Trim</th><th>BOM says</th><th>PO says</th><th>Check</th></tr></thead>
+          <tbody>
+            <tr class="hot"><td>Care label</td><td>82% nylon, 18% elastane</td><td>80% nylon, 20% elastane</td><td class="bad">Hold: fibre content</td></tr>
+            <tr><td>Size label</td><td>XS–XL, 5 sizes</td><td>XS–XL, 5 sizes</td><td class="ok2">OK</td></tr>
+            <tr><td>Hang tag</td><td>12,000 + 3% = 12,360</td><td>12,360</td><td class="ok2">OK</td></tr>
+            <tr class="hot"><td>Polybag</td><td>12,360</td><td>12,000</td><td class="bad">Hold: allowance missing</td></tr>
+            <tr><td>Delivery</td><td>In by 14 Mar (cutting 18 Mar)</td><td>Supplier ETA 12 Mar</td><td class="ok2">OK</td></tr>
+          </tbody>
+        </table></div>
+        <div class="mfoot">2 lines returned to the merchant for correction · approved once revised</div>
+      </div><figcaption><b>PO approval.</b> Every line checked against the BOM and the production plan. A wrong fibre content on a care label means relabelling 12,000 garments.</figcaption></figure>
+      <figure><div class="mock">
+        <div class="mbar"><span>Quote comparison · woven care label 30×60 mm · 20,000 pcs</span><span class="tag">Hypothetical example</span></div>
+        <div class="sheet"><table>
+          <thead><tr><th>Supplier</th><th class="n">USD / 1,000</th><th class="n">vs target 18.00</th><th class="n">MOQ</th><th class="n">Lead time</th></tr></thead>
+          <tbody>
+            <tr><td>Label supplier A</td><td class="n">21.50</td><td class="n bad">+19%</td><td class="n">5,000</td><td class="n">14 days</td></tr>
+            <tr><td>Label supplier B</td><td class="n">18.90</td><td class="n bad">+5%</td><td class="n">10,000</td><td class="n">10 days</td></tr>
+            <tr><td>Label supplier C</td><td class="n">17.60</td><td class="n">−2%</td><td class="n">20,000</td><td class="n bad">21 days</td></tr>
+            <tr class="hot"><td><b>Supplier B, revised</b></td><td class="n"><b>17.80</b></td><td class="n"><b>−1%</b></td><td class="n"><b>5,000</b></td><td class="n"><b>10 days</b></td></tr>
+          </tbody>
+        </table></div>
+        <div class="mfoot">C was cheapest but its lead time missed the cut date. I negotiated B down on price and MOQ, then sent the costing for approval in PLM.</div>
+      </div><figcaption><b>Bid evaluation.</b> Best value means price, MOQ and lead time against the production plan, not just the lowest number.</figcaption></figure>
+    </div>
+    <figure style="margin-top:22px"><div class="mock">
+      <div class="mbar"><span>Open-order tracker · trims and packaging · week 10</span><span class="tag">Hypothetical example</span></div>
+      <div class="sheet"><table style="min-width:640px">
+        <thead><tr><th>PO</th><th>Supplier</th><th>Item</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>7731</td><td>Label supplier A</td><td>Care labels</td><td>10 Mar</td><td class="ok2">Delivered on time</td><td>–</td></tr>
+          <tr class="hot"><td>7734</td><td>Tag supplier B</td><td>Hang tags</td><td>12 Mar</td><td class="bad">2 days late</td><td>Chased daily, new ETA confirmed, planning told</td></tr>
+          <tr class="hot"><td>7740</td><td>Packaging supplier C</td><td>Polybags</td><td>15 Mar</td><td class="bad">Short 400</td><td>Balance promised 17 Mar, logged for supplier review</td></tr>
+          <tr><td>7745</td><td>Label supplier A</td><td>Size labels</td><td>18 Mar</td><td>Open</td><td>ETA confirmed with supplier</td></tr>
+          <tr><td>7749</td><td>Box supplier D</td><td>Gift boxes</td><td>20 Mar</td><td class="bad">1 carton damaged</td><td>Return raised, credit note requested</td></tr>
+        </tbody>
+      </table></div>
+      <div class="mfoot">Month to date, on time in full: supplier A 100% · B 80% · C 75% · D 90% · shared with the merchant team at the weekly review</div>
+    </div><figcaption><b>Delivery tracking and supplier performance.</b> Late and short orders chased before they reached the production line, with returns and credit notes followed through.</figcaption></figure>
+    <p class="note">Brandix and customer documents (tech packs, BOM screens, artwork) are confidential. The examples above are hypothetical recreations with invented styles, suppliers and prices. I'm happy to walk through the real process in an interview.</p>
+  </div>
+</section>
+
+<section class="band alt" id="stock">
+  <div class="wrap">
+    <div class="sec-head"><h2>Stock control and system records</h2><p>Stocktakes across 200+ product lines in POSperfect, with physical counts reconciled to the system and a signed compliance checklist every shift.</p></div>
+    <div class="two">
+      <figure><div class="mock">
+        <div class="mbar"><span>Stocktake ST-1103 · section: RTD chiller</span><span class="tag">Hypothetical example</span></div>
+        <div class="sheet"><table>
+          <thead><tr><th>SKU</th><th>Item</th><th class="n">System</th><th class="n">Counted</th><th class="n">Var.</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>10234</td><td>Vodka soda 10-pack</td><td class="n">14</td><td class="n">14</td><td class="n">0</td><td>–</td></tr>
+            <tr class="hot"><td>10251</td><td>Gin &amp; tonic 10-pack</td><td class="n">9</td><td class="n">8</td><td class="n bad">−1</td><td>Recounted, adjusted</td></tr>
+            <tr><td>10277</td><td>Bourbon &amp; cola 18-pack</td><td class="n">6</td><td class="n">6</td><td class="n">0</td><td>–</td></tr>
+            <tr class="hot"><td>10302</td><td>Apple cider 12-pack</td><td class="n">11</td><td class="n">13</td><td class="n bad">+2</td><td>Unposted receipt found and posted</td></tr>
+            <tr><td>10318</td><td>Lager 24-pack</td><td class="n">20</td><td class="n">20</td><td class="n">0</td><td>–</td></tr>
+          </tbody>
+        </table></div>
+        <div class="mfoot">Counted section by section · every variance investigated before adjusting · system updated the same day</div>
+      </div><figcaption><b>Stocktake reconciliation.</b> A variance has a cause, usually a missed receipt or a miscount, so I find it before changing the system.</figcaption></figure>
+      <figure><div class="mock">
+        <div class="mbar"><span>Excel · weekly reorder review</span><span class="tag">Hypothetical example</span></div>
+        <div class="sheet"><table>
+          <thead><tr><th>Item</th><th class="n">Avg sold / wk</th><th class="n">On hand</th><th class="n">Suggested</th><th>My call</th></tr></thead>
+          <tbody>
+            <tr><td>Bourbon &amp; cola 18-pack</td><td class="n">12</td><td class="n">5</td><td class="n">12</td><td>Order 12, fast seller</td></tr>
+            <tr><td>Gin 1 L</td><td class="n">4</td><td class="n">3</td><td class="n">4</td><td>Order 4</td></tr>
+            <tr class="hot"><td>Flavoured cider 12-pack</td><td class="n">1</td><td class="n">9</td><td class="n">6</td><td class="bad">Order 0, 9 weeks' cover</td></tr>
+            <tr class="hot"><td>Premium brandy 700 ml</td><td class="n">0.5</td><td class="n">6</td><td class="n">3</td><td class="bad">Order 0, cut reorder qty</td></tr>
+          </tbody>
+        </table></div>
+        <div class="mfoot">Built from a sales-by-SKU export with a pivot table · slow sellers flagged to admin to reduce reorder quantities</div>
+      </div><figcaption><b>Reorder review.</b> Suggested orders checked against real sales, so cash isn't tied up in stock that isn't moving.</figcaption></figure>
+    </div>
+    <div class="two" style="margin-top:22px">
+      <figure><div class="mock">
+        <div class="mbar"><span>Weekly shift compliance checklist</span><span class="tag">Hypothetical example</span></div>
+        <ul class="cl">
+          <li>Deliveries counted line by line against the invoice</li>
+          <li>Discrepancies emailed to the warehouse or supplier with line numbers</li>
+          <li>Invoices and paperwork verified and signed off before going to admin</li>
+          <li>Stock received into the system the same day</li>
+          <li>Online orders picked, packed and dispatched</li>
+          <li class="x">Damaged stock set aside for return to vendor</li>
+        </ul>
+        <div class="mfoot">Signed: <span class="sig">P. Dadigamuwa</span> · Mon–Sun</div>
+      </div><figcaption><b>Signed weekly compliance checklist.</b> Paperwork was verified and signed off before admin posted anything.</figcaption></figure>
+      <div>
+        <h3>Why this matters for a purchasing team</h3>
+        <p>Purchasing policies only work if the records are right. I'm used to working inside a set procedure, signing off what I've checked, and leaving the system accurate for the next person.</p>
+        <p>The same habit applied at Brandix, where I maintained BOMs, specifications and costing approvals so sourcing, planning and quality teams could order from accurate data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="suppliers">
+  <div class="wrap">
+    <div class="sec-head"><h2>Supplier coordination around delivery schedules</h2><p>Supplier notices I worked from at Big Barrel, plus replenishment and promotions planned with representatives from Lion, Suntory Oceania, Hancock, Asahi and Mission.</p></div>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Supplier</th><th>Notice</th><th>What it meant for ordering</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Supplier"><b>Philip Morris</b></td><td data-l="Notice">Monday 26 Oct (Labour Day) deliveries moved to Friday 23 Oct</td><td data-l="Ordering">Place scheduled orders early to avoid a gap over the long weekend</td></tr>
+        <tr><td data-l="Supplier"><b>Asahi Beverages</b></td><td data-l="Notice">Cut-off and delivery changes for Labour Day and Marlborough Anniversary</td><td data-l="Ordering">Check revised cut-off times before submitting orders</td></tr>
+        <tr><td data-l="Supplier"><b>Remarkable Cream</b></td><td data-l="Notice">First Christmas Eggnog batch sold out; second batch dispatching from 1 Nov</td><td data-l="Ordering">Order early to secure allocation for the Christmas period</td></tr>
+        <tr><td data-l="Supplier"><b>KPL Distribution</b></td><td data-l="Notice">Order KPL184844 shipped, 1–3 day delivery</td><td data-l="Ordering">Track to arrival, then check against the invoice</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3 style="margin-top:38px;margin-bottom:14px">Category and launch work with supplier reps</h3>
+    <div class="three">
+      <figure><div class="mock">
+        <div class="mbar"><span>Holiday week order plan</span><span class="tag">Hypothetical example</span></div>
+        <div class="sheet"><table style="min-width:0">
+          <thead><tr><th>Supplier</th><th>Usual</th><th>Holiday week</th></tr></thead>
+          <tbody>
+            <tr><td>Beverage supplier A</td><td>Mon delivery</td><td class="bad">Fri before; order by Wed</td></tr>
+            <tr><td>Beverage supplier B</td><td>Cut-off 2 pm</td><td class="bad">Cut-off 11 am</td></tr>
+            <tr><td>Wine supplier C</td><td>Tue delivery</td><td>No change</td></tr>
+            <tr><td>Seasonal supplier D</td><td>Weekly</td><td class="bad">Batch 1 sold out; batch 2 allocated</td></tr>
+          </tbody>
+        </table></div>
+        <div class="mfoot">Supplier notices turned into order dates so shelves don't run empty over a long weekend</div>
+      </div><figcaption><b>Delivery schedules.</b> Reading supplier notices and moving orders earlier when cut-offs change.</figcaption></figure>
+      <figure><div class="mock">
+        <div class="mbar"><span>New product launch · RTD new flavour</span><span class="tag">Hypothetical example</span></div>
+        <ul class="cl">
+          <li>Launch brief and pricing received from the supplier rep</li>
+          <li>Product and price checked in the POS before the first delivery</li>
+          <li>Opening order quantity agreed with the rep</li>
+          <li>Display spot and shelf tickets set up with the rep</li>
+          <li>First delivery checked against the invoice</li>
+          <li class="x">Sales report checked before the first reorder</li>
+        </ul>
+      </div><figcaption><b>Product launches.</b> Working with reps so a new line arrives priced, set up in the system and on the shelf.</figcaption></figure>
+      <figure><div class="mock">
+        <div class="mbar"><span>Email · range gap</span><span class="tag">Hypothetical example</span></div>
+        <dl class="mhead"><dt>To</dt><dd>Store manager</dd><dt>Subject</dt><dd>Range gap: vodka soda 10-pack</dd></dl>
+        <div class="mbody">
+          <p>Customers keep asking for the 10-pack of the vodka soda; we only stock the 4-pack.</p>
+          <p>The supplier rep confirms the 10-pack is available on our usual delivery. Suggest we range it with one facing in the chiller.</p>
+          <p class="bad" style="font-size:13px">Outcome: ranged</p>
+        </div>
+      </div><figcaption><b>Range gaps.</b> Spotting what customers ask for that we don't stock, and getting it ranged with the rep.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="forecast">
+  <div class="wrap">
+    <div class="sec-head"><h2>Forecast and buy plan: ordering from data, not habit</h2><p>An independent Excel model I built in 2026 on public retail sales data (UCI Online Retail II, CC BY 4.0). It is not affiliated with any retailer. <a href="https://docs.google.com/spreadsheets/d/1tJ3_dw3Kaor0We-g9Akxq18MD5hFPY9l/edit?usp=sharing">Open the model</a></p></div>
+    <div class="two">
+      <figure><div class="mock">
+        <div class="mbar"><span>Dashboard · Dining Range forecast &amp; buy plan · Dec-11 to May-12</span><span class="tag">From my model</span></div>
+        <div class="kpis">
+          <div><b class="r">$1,114</b><span>saved vs the system-suggested order</span></div>
+          <div><b>$17,447</b><span>planned buy value</span></div>
+          <div><b>59%</b><span>of open-to-buy used</span></div>
+          <div><b>3M avg</b><span>best forecast method, chosen by error</span></div>
+          <div><b>32%</b><span>forecast error, reported not hidden</span></div>
+          <div><b>&minus;26%</b><span>range sales year on year</span></div>
+        </div>
+        <div class="mfoot">Tabs: Dashboard · Assumptions · Sales grid · Seasonality · Buy Plan · Open-to-Buy · SKU selection · Range · Monthly SKU</div>
+      </div><figcaption><b>Real output.</b> These figures come straight from the model's dashboard. With range sales down 26%, the plan buys less than a system reorder would and leaves budget in reserve.</figcaption></figure>
+      <div>
+        <h3>How the model works</h3>
+        <ol class="steps" style="margin-top:8px">
+          <li><span><b>Sales grid:</b> raw transactions turned into weekly sales by SKU.</span></li>
+          <li><span><b>Seasonality:</b> the seasonal pattern applied so peaks and quiet months are planned for.</span></li>
+          <li><span><b>Forecast:</b> methods compared and the one with the lowest error used.</span></li>
+          <li><span><b>Buy plan:</b> order quantities by SKU, checked against what a system reorder would suggest.</span></li>
+          <li><span><b>Open-to-buy:</b> the total buy kept within the budget for the period.</span></li>
+        </ol>
+        <div class="checks" style="margin-top:16px"><span>XLOOKUP / INDEX-MATCH</span><span>SUMIFS / COUNTIFS</span><span>Pivot tables</span><span>Conditional formatting</span><span>Charts</span></div>
+        <p class="note">I built this on my own to practise demand planning. Showing the forecast error tells whoever orders from it how far to trust the numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sap">
+  <div class="wrap">
+    <div class="sec-head"><h2>SAP S/4HANA: procure-to-pay practised in the system</h2><p>SAP Learning course, SAP S/4HANA Sourcing and Procurement, completed December 2026. This is a course completion badge, not a formal SAP certification.</p></div>
+    <h3>What I practised in an SAP training system</h3>
+    <div class="route" role="list">
+      <div class="stn me" role="listitem"><b>Purchase requisition</b>Created the request for goods</div>
+      <div class="stn me" role="listitem"><b>Purchase order</b>Converted the requisition into a PO</div>
+      <div class="stn me" role="listitem"><b>Goods receipt</b>Posted the receipt against the PO</div>
+      <div class="stn" role="listitem"><b>Invoice match</b>Done by hand at Big Barrel; next to practise in SAP</div>
+    </div>
+    <div class="two">
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th style="width:30%">SAP step</th><th>Where I have done it at work</th></tr></thead>
+          <tbody>
+            <tr><td data-l="SAP step"><b>Purchase requisition</b></td><td data-l="At work">Raised purchase requests for extra trims and packaging at Brandix. <a href="#orders">See orders</a></td></tr>
+            <tr><td data-l="SAP step"><b>Purchase order</b></td><td data-l="At work">Approved 50+ system-generated POs a week in PLM at Brandix, line by line against the BOM. <a href="#orders">See orders</a></td></tr>
+            <tr><td data-l="SAP step"><b>Goods receipt</b></td><td data-l="At work">Counted deliveries line by line and received stock into the system the same day at Big Barrel. <a href="#receiving">See checks</a></td></tr>
+            <tr><td data-l="SAP step"><b>Invoice match</b></td><td data-l="At work">Matched PO, delivery note and invoice before anything went to admin for posting. <a href="#receiving">See checks</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p>I know the procure-to-pay steps from the floor and now from the system. What I don't have yet is daily use of SAP in a live company, so the training was about learning the screens and the sequence before I need them.</p>
+        <p>I've learned a new system on the job before: at Brandix I moved from the Elixir system to a new PLM platform, reported issues to IT and helped colleagues through the switch.</p>
+        <a class="badge" href="https://badger.learning.sap.com/verify/xolec-sebyk-tohid-kados-sekih">Verify my SAP Learning badge &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="study">
+  <div class="wrap">
+    <div class="sec-head"><h2>Procurement study</h2><p>Master of Digital Business, Eastern Institute of Technology, completed September 2026.</p></div>
+    <div class="two">
+      <div>
+        <h3>Airbus SE strategic procurement report</h3>
+        <p style="margin-top:10px">For the Strategic Procurement, Partnerships and Outsourcing module, I assessed how Airbus selects suppliers, contracts and negotiates with them, and manages information-asymmetry risk across its supply base, then recommended improvements to its procurement management.</p>
+        <p>The lesson carries to any supply base: when one late or wrong part can stop the job, supplier choice and contract terms matter as much as price.</p>
+      </div>
+      <div>
+        <h3>Also relevant</h3>
+        <ol class="steps">
+          <li><span><b>Apparel export performance research:</b> 315 industry survey responses and a regression model explaining 78% of variation, with product and distribution recommendations.</span></li>
+          <li><span><b>Bachelor of Management (Honours):</b> First Class Honours, GPA 3.88/4.00, Dean's List for 5 semesters.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>Let's talk about your supply chain team</h2>
+      <p style="margin-top:14px">Based in Auckland, comfortable with on-site or hybrid work, and able to start immediately on permanent or fixed-term roles.</p>
+    </div>
+    <div class="contact">
+      <span><b>Email</b> pragathidadigamuwa15@gmail.com</span>
+      <span><b>Phone</b> +64 22 544 6236</span>
+      <span><b>LinkedIn</b> <a href="https://www.linkedin.com/in/pragathi-dadigamuwa">linkedin.com/in/pragathi-dadigamuwa</a></span>
+      <span style="font-size:14px;opacity:.75;margin-top:8px">Document examples use invented data. Customer details, supplier pricing and cash records are deliberately left out of this portfolio.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
